@@ -27,7 +27,7 @@ Run the knowledge-base checks with `npm test`.
 
 - **The chat asks you to connect:** open the preview in its own browser tab, then connect an AI account with AI Wallet or use the sign-in option shown in the chat.
 - **The chat is still waiting:** check the StackBlitz terminal for `Northstar Help Centre running at http://localhost:7108`. If it is not running, start the project with `npm start`.
-- **Check the server:** open the preview's own URL with `/healthz) at the end. It should return JSON with `"ok": true`.
+- **Check the server:** open the preview's own URL with `/healthz` at the end. It should return JSON with `"ok": true`.
 - **The tool cannot be reached:** keep the page and `/api/mcp` on the same preview origin, and open the preview outside the editor frame. The sample MCP endpoint allows cross-origin requests because it exposes only public sample articles and has no credentials or write tools.
 
 ## How it works
