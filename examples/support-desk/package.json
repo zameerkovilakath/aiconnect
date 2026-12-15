@@ -1,0 +1,17 @@
+{
+  "name": "aiconnect-support-desk-demo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A fictional customer-support help centre powered by AI Connect and an MCP knowledge base.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "stackblitz": {
+    "startCommand": "npm start"
+  }
+}
