@@ -64,6 +64,28 @@ async function handlePage(response) {
 createServer((request, response) => {
   const { pathname } = new URL(request.url ?? '/', 'http://localhost');
 
+
+  if (pathname === '/aiconnect/callback' && request.method === 'GET') {
+    // A separate, minimal OAuth return page: finish the OpenRouter handoff without
+    // reloading the full help-centre UI in the sign-in popup.
+    response.writeHead(200, {
+      'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-robots-tag': 'noindex',
+    });
+    response.end(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Finishing sign in</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-callback.js" defer></script>
+</head>
+<body><p>You can close this window if it stays open.</p></body>
+</html>`);
+    return;
+  }
+
   if (pathname === '/healthz' && request.method === 'GET') {
     response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
     response.end(JSON.stringify({ ok: true, service: 'northstar-help-centre' }));
