@@ -101,6 +101,15 @@ export const HELP_TOOLS = [
   },
 ];
 
+const STOP_WORDS = new Set([
+  'a', 'an', 'the', 'i', 'me', 'my', 'you', 'your', 'we', 'our',
+  'is', 'are', 'do', 'does', 'did', 'to', 'for', 'of', 'in', 'on',
+  'at', 'from', 'what', 'how', 'where', 'when', 'why', 'can',
+  'could', 'would', 'should', 'please', 'help', 'with', 'about',
+  'and', 'or', 'it', 'this', 'that', 'there', 'have', 'has', 'had',
+  'be', 'get', 'want', 'need', 'not', 'no', 'cannot', 'cant',
+]);
+
 function normalize(value) {
   return String(value ?? '')
     .normalize('NFKD')
@@ -110,23 +119,34 @@ function normalize(value) {
     .trim();
 }
 
+function words(value) {
+  return new Set(
+    normalize(value)
+      .split(' ')
+      .filter((term) => term.length > 1 && !STOP_WORDS.has(term)),
+  );
+}
+
 export function searchHelpArticles({ query, category } = {}) {
   if (typeof query !== 'string' || query.trim().length < 2) {
     return { error: 'Enter at least two characters so the help centre can search for an article.' };
   }
 
-  const normalizedQuery = normalize(query);
-  const terms = [...new Set(normalizedQuery.split(' ').filter((term) => term.length > 1))];
+  const terms = [...words(query)];
+  if (terms.length === 0) {
+    return { query, count: 0, articles: [] };
+  }
+
   const matches = ARTICLES
     .filter((article) => !category || article.category === category)
     .map((article) => {
-      const searchable = normalize([
+      const searchableTerms = words([
         article.title,
         article.category,
         ...article.keywords,
         article.answer,
       ].join(' '));
-      const score = terms.reduce((total, term) => total + (searchable.includes(term) ? 1 : 0), 0);
+      const score = terms.reduce((total, term) => total + (searchableTerms.has(term) ? 1 : 0), 0);
       return { article, score };
     })
     .filter(({ score }) => score > 0)
