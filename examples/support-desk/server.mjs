@@ -6,8 +6,11 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { HELP_TOOLS, SEARCH_HELP_ARTICLES, searchHelpArticles } from './knowledge-base.mjs';
+import { prepareMcp } from './cors.mjs';
 
 const PORT = Number(process.env.PORT ?? 7108);
+// The demo exposes only public sample articles and has no credentials or write tools.
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN ?? '*';
 
 function createHelpServer() {
   const server = new Server(
@@ -36,6 +39,10 @@ function createHelpServer() {
 }
 
 async function handleMcp(request, response) {
+  if (prepareMcp(request, response, ALLOWED_ORIGIN)) {
+    return;
+  }
+
   const server = createHelpServer();
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
 
@@ -63,7 +70,8 @@ createServer((request, response) => {
     return;
   }
 
-  if (pathname === '/api/mcp' && request.method === 'POST') {
+  // Handle OPTIONS as well as POST so browser preflight requests reach the CORS helper.
+  if (pathname === '/api/mcp') {
     void handleMcp(request, response).catch((error) => {
       console.error('MCP request failed:', error);
       if (!response.headersSent) {
