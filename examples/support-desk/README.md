@@ -6,7 +6,7 @@ The assistant searches a small, public sample knowledge base through an MCP tool
 
 ## Try the project
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/zameerkovilakath/aiconnect/tree/demo/support-desk-ai-assistant?configPath=examples%2Fsupport-desk&file=index.html)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/zameerkovilakath/aiconnect/tree/support-desk-demo/examples/support-desk)
 
 In StackBlitz, wait for the project to install and start. Open the preview in its own browser tab before connecting AI Wallet; the wallet extension may not be available inside an embedded preview.
 
