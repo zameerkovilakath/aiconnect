@@ -21,6 +21,8 @@ npm start
 
 Open http://localhost:7108.
 
+Run the knowledge-base checks with `npm test`.
+
 ## How it works
 
 1. The page loads `@tensorpass/aiconnect-elements` from jsDelivr and renders `<aiconnect-chat>`.
